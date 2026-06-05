@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steganography Demo</title>
+
+  <!-- fonts used by the design.-->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="stegodemo.css" />
+
+</head>
+
+<body>
+  <div class="page">
+    <main class="content">
+      <header>
+        <div class="eyebrow">STEGO DEMO</div>
+        <h1>Hide a message in image.</h1>
+        <p class="hero-text">Encode secret text inside an image and later reveal it.</p>
+      </header>
+
+      <section class="workspace" aria-label="Steganography workspace">
+        <section class="tool-panel">
+          <div class="tool-top">
+            <div class="tabs" role="tablist" aria-label="Mode selection">
+              <button id="encodeTab" class="tab active" type="button">Encode</button>
+              <button id="decodeTab" class="tab" type="button">Decode</button>
+            </div>
+
+            <div class="privacy-chip" aria-label="Local only">
+              <svg class="privacy-chip-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="6" y="10" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>LOCAL ONLY</span>
+            </div>
+          </div>
+
+          <div class="tool-body">
+            <label id="dropzone" class="dropzone" for="fileInput">
+              <input id="fileInput" type="file" accept="image/png, image/jpeg" />
+
+              <div class="upload-icon" aria-hidden="true">
+                <svg class="upload-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="3" width="20" height="18" rx="2" ry="2"
+                    fill="none" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="8" cy="9" r="2" fill="currentColor"/>
+                  <path d="M4 17l5-5 3 3 4-5 4 4v3H4z" fill="currentColor"/>
+                </svg>
+              </div>
+              <div class="upload-title">Drop an image here</div>
+              <div class="upload-helper">or click to browse • PNG / JPG</div>
+            </label>
+
+            <div id="canvasBox" class="canvas-box">
+              <canvas id="imageCanvas"></canvas>
+            </div>
+
+            <div id="messageArea" class="message-area">
+              <div class="message-top">
+                <label for="secretMessage">Secret message</label>
+                <span id="charCount" class="char-count">0 chars</span>
+              </div>
+
+              <textarea id="secretMessage" maxlength="500">Write the message you want to hide...</textarea>
+            </div>
+
+            <div class="buttons">
+              <button id="encodeButton" class="button button-main" type="button">Encode message</button>
+              <button id="decodeButton" class="button button-main hidden" type="button">Decode image</button>
+              <button id="downloadButton" class="button button-second" type="button" disabled>Download PNG</button>
+            </div>
+
+            <p id="statusMessage" class="status">● Ready when you are.</p>
+
+            <div id="decodeResult" class="decode-result">
+              <div class="mini-label">Recovered message</div>
+              <div id="decodedText" class="decoded-text"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="info-panel">
+          <div class="panel-kicker">inside the pixels</div>
+          <h2>How LSB works</h2>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step-number">01</div>
+              <div>
+                <h3>Images are numbers</h3>
+                <p>Every pixel stores red, green, and blue values as binary numbers.</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">02</div>
+              <div>
+                <h3>Use the quietest bit</h3>
+                <p>The final bit changes the colour so slightly that your eye usually cannot notice.</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">03</div>
+              <div>
+                <h3>Read the pattern back</h3>
+                <p>The decoder collects those last bits and rebuilds the hidden text.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bit-demo" aria-hidden="true">
+            <div class="bit-label">
+              <span>Pixel channel</span>
+              <span>LSB</span>
+            </div>
+
+            <div class="bits">
+              <div class="bit">1</div>
+              <div class="bit">0</div>
+              <div class="bit">1</div>
+              <div class="bit">1</div>
+              <div class="bit">0</div>
+              <div class="bit">0</div>
+              <div class="bit">1</div>
+              <div class="bit last">0</div>
+            </div>
+
+            <div class="bit-caption">Changing only the last bit creates a nearly invisible visual difference.</div>
+          </div>
+
+        </aside>
+      </section>
+
+      <footer>
+        <p class="footer-note">All encoding and decoding happens locally in your browser. Nothing is uploaded.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="stegodemo.js"></script>
+</body>
+</html>
